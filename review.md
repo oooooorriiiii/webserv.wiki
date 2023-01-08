@@ -23,6 +23,9 @@ systemctl stop nginx
 * 異なるホスト名で複数のサーバにアクセスできるか
 * デフォルトエラーページがセットアップされているか
 * クライアントから送信されるボディサイズが指定できるか
+* Setup routes in a server to diferent directories ?
+* ディレクトリにアクセスしたときにデフォルトファイルが表示されるか
+
 
 ### 異なるポートで複数のサーバにアクセスできるか
 - 8080でアクセス
@@ -52,6 +55,7 @@ curl -v --resolve second:8080:127.0.0.1 http://second:8080/
 	error_page	501 /error50x.html;
 ```
 
+
 ### クライアントから送信されるボディサイズが指定できるか
 PUTを実装しているので，PUTを使用します．
 review.confの以下を書き換えます．<br>
@@ -68,6 +72,20 @@ review.confの以下を書き換えます．<br>
 curl -v -X PUT -H "Content-Type: plain/text" --data "12345"
 ```
 ステータスコード`413`が返されます．
+
+### ディレクトリにアクセスしたときにデフォルトファイルが表示されるか
+デフォルトだとautoindex onになっているので，これをoffにします．
+```conf
+		autoindex off;
+```
+これでディレクトリにアクセスしたときにでデフォルトのindex.htmlが表示されます．
+```sh
+curl -v http://127.0.0.1:8080/foo/
+```
+デフォルトのindexファイルは以下のように設定されています．
+```conf
+		index index.html;
+```
 
 ## Check methods
 
