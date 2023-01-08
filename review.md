@@ -26,8 +26,12 @@ systemctl stop nginx
 
 ### クライアントから送信されるボディサイズが指定できるか
 PUTを実装しているので，PUTを使用します．
+review.confの以下を書き換えます．
+```conf
+	client_max_body_size 1000000;
+        
+```
 ```sh
-# if 
 curl -X PUT -H "Content-Type: plain/text" --data "12345"
 ```
 
