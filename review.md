@@ -95,12 +95,9 @@ curl -v http://127.0.0.1:8080/foo/
 ```
 
 ## Check methods
-Telnet, curl, 簡単な静的ファイルなどを使用してmethodの挙動を確認します．
-### GET
-- Telnetを使用した例
-```sh
+Telnet, curl, 簡単な静的ファイルなどを使用してmethodの挙動を確認します．<br>
 
-```
+### GET
 - curlを使用した例
 ```sh
 curl -v http://localhost:8080 -X GET
