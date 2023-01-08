@@ -135,6 +135,28 @@ curl -v http://localhost:8080 -X sonnanonaiyo
 
 
 ## Check CGI
+以下をチェックします．
+- CGIが動作するかどうか
+- ［わからない］
+- CGIがGET, POST, DELETEで使用できるか？
+- エラーハンドリング
+  - infinity loop
+- サーバがクラッシュしない
+
+### CGIが動作するか
+以下を実行することで，python scriptによりCGIの環境変数が表示されるプログラムが実行されます．
+```sh
+curl -v http://localhost:8080/cgi-bin/check-cgi-environ.py
+```
+
+### エラーハンドリング
+以下を実行することで，python scriptによりCGIで無限ループが実行されます．<br>
+```sh
+curl -v http://localhost:8080/cgi-bin/inf.py
+```
+デフォルトでは5秒でタイムアウトするようになっています．
+
+
 
 ## 負荷テスト
 siegeコマンドを使用して負荷テストを行う．以下のようなコマンドで実行する．
