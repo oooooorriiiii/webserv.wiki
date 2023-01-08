@@ -1,1 +1,1 @@
-[Welcome to the webserv wiki!](https://github.com/oooooorriiiii/webserv/wiki/review)
+* [Review](https://github.com/oooooorriiiii/webserv/wiki/review)
