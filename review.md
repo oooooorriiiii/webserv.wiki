@@ -25,6 +25,7 @@ systemctl stop nginx
 * クライアントから送信されるボディサイズが指定できるか
 * Setup routes in a server to diferent directories ?
 * ディレクトリにアクセスしたときにデフォルトファイルが表示されるか
+* `allow method` が機能するかどうか
 
 
 ### 異なるポートで複数のサーバにアクセスできるか
@@ -87,9 +88,51 @@ curl -v http://127.0.0.1:8080/foo/
 		index index.html;
 ```
 
+### `allow method` が機能するかどうか
+以下を書き換えることで確認できます．
+```conf
+		allow_method GET POST DELETE PUT;
+```
+
 ## Check methods
+Telnet, curl, 簡単な静的ファイルなどを使用してmethodの挙動を確認します．
+### GET
+- Telnetを使用した例
+```sh
+
+```
+- curlを使用した例
+```sh
+curl -v http://localhost:8080 -X GET
+```
 
 
+### POST
+note: POSTの挙動に関して，RFCで明確な定義がされていません．<br>
+CGIの項目でチェックします．
+私たちの実装では，主にCGIに利用します（HTTP詳説より）.
+```sh
+curl -v http://localhost:8080 -X POST --data "abcd"
+```
+
+### PUT
+POSTの代わりにPUTメソッドを実装しています．<br>
+リクエストボディのデータを含むファイルをサーバ上に作成します．
+```sh
+curl -v http://localhost:8080/<upload-test-file-name> -X PUT --data "<file contents>"
+```
+
+### DELETE
+指定されたサーバのファイルを削除します．
+```sh
+curl -v http://localhost:8080/<upload-test-file-name> -X DELETE
+```
+
+### UNKNOWN method
+エラーを返します
+```sh
+curl -v http://localhost:8080 -X sonnanonaiyo
+```
 
 
 
