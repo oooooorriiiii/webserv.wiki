@@ -118,6 +118,7 @@ POSTの代わりにPUTメソッドを実装しています．<br>
 ```sh
 curl -v http://localhost:8080/<upload-test-file-name> -X PUT --data "<file contents>"
 ```
+同じ名前のファイルがアップロードされると内容が書き換わります．
 
 ### DELETE
 指定されたサーバのファイルを削除します．
