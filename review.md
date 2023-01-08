@@ -14,6 +14,25 @@ brew install siege
 systemctl stop nginx
 ```
 
+# レビュー
+
+## Check configuration
+以下の項目を確認します．
+* ステータスコードは適切に返されるか（随時確認）
+* 異なるポートで複数のサーバにアクセスできるか
+* 異なるホスト名で複数のサーバにアクセスできるか
+* デフォルトエラーページがセットアップされているか
+* クライアントから送信されるボディサイズが指定できるか
+
+
+## Check methods
+
+
+
+
+
+## Check CGI
+
 ## 負荷テスト
 siegeコマンドを使用して負荷テストを行う．以下のようなコマンドで実行する．
 ```sh
@@ -40,7 +59,6 @@ for i in $(seq 1 <FD_MAX + 1>); do telnet 127.0.0.1 <PORT> & done
 for i in $(seq 1 1025); do telnet 127.0.0.1 8080 & done
 ```
 
-切断する
 ```sh
 pgrep telnet | xargs kill -9
 ```
