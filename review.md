@@ -25,8 +25,10 @@ systemctl stop nginx
 * クライアントから送信されるボディサイズが指定できるか
 
 ### デフォルトエラーページがセットアップされているか
-```apacheconf
-	client_max_body_size 1000000;
+以下の部分でデフォルトエラーページを設定しています．
+```conf
+	error_page	404 /error40x.html;
+	error_page	501 /error50x.html;
 ```
 
 ### クライアントから送信されるボディサイズが指定できるか
