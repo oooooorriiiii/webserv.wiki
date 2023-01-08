@@ -106,7 +106,7 @@ curl -v http://localhost:8080 -X GET
 
 ### POST
 note: POSTの挙動に関して，RFCで明確な定義がされていません．<br>
-CGIの項目でチェックします．
+**CGIの項目でチェックします．**
 私たちの実装では，主にCGIに利用します（HTTP詳説より）.
 ```sh
 curl -v http://localhost:8080 -X POST --data "abcd"
