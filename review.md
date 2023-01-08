@@ -6,7 +6,7 @@
 # 準備
 ## siegeのインストール
 ```sh
-brew install siege
+apt-get install siege
 ```
 ## nginxを止める
 42VMではデフォルトでnginxが動いています．これを停止する必要があります．以下のコマンドを実行してください．
