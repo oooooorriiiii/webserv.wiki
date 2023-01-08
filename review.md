@@ -24,6 +24,12 @@ systemctl stop nginx
 * デフォルトエラーページがセットアップされているか
 * クライアントから送信されるボディサイズが指定できるか
 
+### クライアントから送信されるボディサイズが指定できるか
+PUTを実装しているので，PUTを使用します．
+```sh
+# if 
+curl -X PUT -H "Content-Type: plain/text" --data "12345"
+```
 
 ## Check methods
 
