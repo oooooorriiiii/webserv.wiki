@@ -39,18 +39,22 @@ curl -v http://127.0.0.1:8081
 ```
 
 ### 異なるホスト名で複数のサーバにアクセスできるか
+以下のコマンドを使用することで，ホスト名`first`で`127.0.0.1`にアクセスできる．<br>
+同一ポート(8081)でホスト名をかえると異なるホストにアクセスできることを悪忍する．
 - ホスト名`first`でアクセスする<br>
-以下のコマンドを使用することで，ホスト名`first`で`127.0.0.1`にアクセスできる．
 ```sh
-curl -v --resolve first:8080:127.0.0.1 http://first:8080/
+curl -v --resolve first:8081:127.0.0.1 http://first:8081/
 ```
 - ホスト名`second`でアクセスする
 ```sh
-curl -v --resolve second:8080:127.0.0.1 http://second:8080/
+curl -v --resolve second:8081:127.0.0.1 http://second:8081/
 ```
 
 ### デフォルトエラーページがセットアップされているか
 以下の部分でデフォルトエラーページを設定しています．
+```sh
+curl -v --resolve webserv:8080:127.0.0.1 http://webserv:8080/
+```
 ```conf
 	error_page	404 /error40x.html;
 	error_page	501 /error50x.html;
