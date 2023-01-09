@@ -106,11 +106,12 @@ curl -v http://localhost:8080 -X GET
 
 ### POST
 note: POSTの挙動に関して，RFCで明確な定義がされていません．<br>
-**CGIの項目でチェックします．**
-私たちの実装では，主にCGIに利用します（HTTP詳説より）.
+**CGIの項目としてチェックします．**
+私たちの実装では，CGIにbodyを投げるために利用します（HTTP詳説より）.
 ```sh
-curl -v http://localhost:8080 -X POST --data "abcd"
+curl -v http://localhost:8080/cgi-bin/check-cgi-environ.py -X POST --data "abcd" | grep "CONTENT_LENGTH"
 ```
+このコマンドで，CGIの環境変数（Meta variable）の"CONTENT_LENGTH"にリクエストボディのサイズが表示されます．
 
 ### PUT
 POSTの代わりにPUTメソッドを実装しています．<br>
