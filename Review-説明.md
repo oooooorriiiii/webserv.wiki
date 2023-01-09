@@ -1,4 +1,4 @@
-I/O Multiplexing
+# I/O Multiplexing
 - pollを使用した
 - fdのstatusがわかるようになる
 - select/poll
@@ -19,6 +19,6 @@ I/O Multiplexing
     - read/recv
     - write/send
 
-## Status code
+# Status code
 
 
