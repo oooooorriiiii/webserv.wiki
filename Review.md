@@ -68,13 +68,13 @@ review.confの以下を書き換えます．<br>
 ```conf
 	client_max_body_size 1000000;
 ```
-これを以下のように書き換えます．
+`other` サーバの設定を以下のようにしています．
 ```conf
-	client_max_body_size 3;
+	client_max_body_size 1;
 ```
 この状態で以下のようなリクエストを送信すると，
 ```sh
-curl -v -X PUT -H "Content-Type: plain/text" --data "12345"
+curl -v --resolve other:8082:127.0.0.1 http://other:8082/  -X PUT -H "Content-Type: plain/text" --data "12345"
 ```
 ステータスコード`413`が返されます．
 
