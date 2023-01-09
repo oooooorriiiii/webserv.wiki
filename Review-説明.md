@@ -1,9 +1,5 @@
 # I/O Multiplexing
-- pollを使用した
-- fdのstatusがわかるようになる
-- select/poll
-  - poll
-    - structを持つので情報が多い
+- pollを使用しています
 
 - poll（select）を1回だけ使用しているか
   - `Socket::recieve_msg()`の中だけで1回だけ使用している
