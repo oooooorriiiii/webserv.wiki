@@ -170,7 +170,7 @@ curl -v http://localhost:8080/cgi-bin/inf.py
 ## 負荷テスト
 siegeコマンドを使用して負荷テストを行う．以下のようなコマンドで実行する．
 ```sh
-siege -vb http://127.0.0.1:8080
+siege -vb http://127.0.0.1:8080/html/index.html
 ```
 
 ## ソケットの確認
