@@ -162,6 +162,10 @@ curl -v http://localhost:8080/cgi-bin/inf.py
 デフォルトでは5秒でタイムアウトするようになっています．
 
 
+## Check with a browser
+### directory listing
+
+
 
 ## 負荷テスト
 siegeコマンドを使用して負荷テストを行う．以下のようなコマンドで実行する．
